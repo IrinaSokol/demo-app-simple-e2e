@@ -1,8 +1,8 @@
 import { createProjectInput, demoData } from '../fixtures/data.fixture';
 import { expect, test } from '../fixtures/uiTest';
 
-test.describe('UI — Project details (overlay)', () => {
-  test('opens a project from the list and shows its details', async ({
+test.describe('UI — Project details (overlay)', { tag: '@PO-142' }, () => {
+  test('opens a project from the list and shows its details', { tag: '@TC-ARCH-01' }, async ({
     page,
     api,
     token,
@@ -25,7 +25,7 @@ test.describe('UI — Project details (overlay)', () => {
     await expect(projectsDashboard.root).toBeVisible();
   });
 
-  test('archives an active project and shows it as archived in the list', async ({
+  test('archives an active project and shows it as archived in the list', { tag: '@TC-ARCH-02' }, async ({
     page,
     api,
     token,
@@ -50,7 +50,7 @@ test.describe('UI — Project details (overlay)', () => {
     expect(saved.status, 'status persisted by the API').toBe('Archived');
   });
 
-  test('does not allow archiving a project that is already archived', async ({
+  test('does not allow archiving a project that is already archived', { tag: '@TC-ARCH-03' }, async ({
     page,
     projectsDashboard,
     projectDetailsPage,
@@ -65,7 +65,22 @@ test.describe('UI — Project details (overlay)', () => {
     await expect(projectDetailsPage.archiveButton).toBeDisabled();
   });
 
-  test('closes the overlay and stays on the projects list', async ({
+  test.fail(
+    'does not allow archiving a draft project',
+    { tag: '@TC-ARCH-04', annotation: { type: 'issue', description: 'PO-151' } },
+    async ({ page, projectsDashboard, projectDetailsPage }) => {
+      await page.goto('/');
+      await projectsDashboard.shell.sidebar.openProjects();
+      await projectsDashboard.dashboard.waitForLoaded();
+      await projectsDashboard.dashboard.openProject(demoData.draftProject);
+
+      await expect(projectDetailsPage.root).toBeVisible();
+      await expect(projectDetailsPage.status).toHaveText('Draft');
+      await expect(projectDetailsPage.archiveButton).toBeDisabled();
+    },
+  );
+
+  test('closes the overlay and stays on the projects list', { tag: '@TC-ARCH-05' }, async ({
     page,
     projectsDashboard,
     projectDetailsPage,

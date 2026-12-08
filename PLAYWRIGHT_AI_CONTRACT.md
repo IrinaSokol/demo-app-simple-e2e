@@ -3,6 +3,7 @@
 Rules for any AI coding agent that writes or changes Playwright code in this repository.
 Read this **before** touching any file. It describes THIS project, not Playwright in general.
 The reasons behind each rule are in [`PLAYWRIGHT_AUDIT.md`](PLAYWRIGHT_AUDIT.md).
+If this contract has no rule for your situation, check [`DECISION_LOG.md`](DECISION_LOG.md) (§12).
 
 ## 0. The two repositories
 
@@ -150,3 +151,32 @@ Before reporting the task complete:
 4. The new spec is registered in `playwright.config.ts`.
 5. Nothing in `../demo-app-simple` was modified.
 6. Your report lists which application source files each locator was taken from.
+7. Every test has its test case tag, and the test case document links to it (§11).
+
+## 11. Source of truth and traceability
+
+- **Expected results come from requirements, not from product code.** Read them from the
+  ticket's numbered Acceptance Criteria (`docs/requirements/`) and the test cases
+  (`docs/test-cases/`). Product code tells you how to *locate* elements (§1), never what is
+  *correct*.
+- If the app behaves differently from an AC, **do not change the test to match the app**.
+  Report it as a bug.
+- The chain is: autotest → test case → AC → ticket. Every test carries its test case tag, and
+  the `describe` carries the ticket tag:
+  ```ts
+  test.describe('UI — Project details (overlay)', { tag: '@PO-142' }, () => {
+    test('archives an active project …', { tag: '@TC-ARCH-02' }, async (…) => { … });
+  });
+  ```
+- A test blocked by a known bug is marked `test.fail` with the bug id (DL-001).
+
+## 12. Decision log
+
+When this contract has no rule for your situation, read `DECISION_LOG.md`:
+
+1. **Approved by SDET** → follow the decision.
+2. **Not approved** → do not apply it. Stop and ask the SDET.
+3. **No entry** → add one with status `Needs SDET Decision`. Stop and ask the SDET.
+
+Only the SDET approves. After they explicitly approve, change the status to
+`Approved by SDET <name>, <date>`.

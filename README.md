@@ -10,8 +10,9 @@ This repository is used in a YouTube series. `main` always has the latest versio
 |---|---|---|
 | 1 | [`video-1`](https://github.com/IrinaSokol/demo-app-simple-e2e/tree/video-1) | Playwright test architecture: Page Objects, Components, fixtures, API helpers |
 | 2 | [`video-2`](https://github.com/IrinaSokol/demo-app-simple-e2e/tree/video-2) | AI-first Playwright: repository audit, AI contract, Claude Code writing tests from the product source |
+| 3 | [`video-3`](https://github.com/IrinaSokol/demo-app-simple-e2e/tree/video-3) | Source of truth and traceability: ticket with numbered ACs, test cases, tags, `test.fail` with a bug id, decision log ([`docs/`](docs/), [`DECISION_LOG.md`](DECISION_LOG.md)) |
 
-To get the code from a specific video: `git checkout video-1` (or `video-2`) in both repositories.
+To get the code from a specific video: `git checkout video-1` (or `video-2`, `video-3`) in both repositories.
 
 This folder is a **separate npm project** from the app: use a **separate git repository** (e.g. `git init` here and push to its own GitHub repo); do not deploy this project to Heroku. Point tests at **local dev** or at your **deployed** app URL.
 
